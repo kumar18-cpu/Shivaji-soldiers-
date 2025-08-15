@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lord Ganesh Chanda Book</title>
+  <style>
+    :root{
+      --bg:#0f172a;--card:#111827;--muted:#1f2937;--text:#e5e7eb;--sub:#9ca3af;--accent:#f59e0b;--accent-2:#22c55e;--danger:#ef4444;--shadow:0 10px 25px rgba(0,0,0,.35);--radius:18px
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif;background:radial-gradient(70% 60% at 10% 10%, #1e293b 0%, #0b1020 60%, #060913 100%);color:var(--text)}
+    .container{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+    header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 0deg, #f59e0b, #fbbf24, #fde68a, #f59e0b);box-shadow:var(--shadow)}
+    .brand h1{font-size:1.15rem;margin:0}
+    .brand p{margin:0;color:var(--sub);font-size:.9rem}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;backdrop-filter:blur(6px)}
+    .grid{display:grid;gap:14px}
+    @media (min-width:900px){.grid{grid-template-columns:360px 1fr;align-items:start}}
+    label{display:block;margin:10px 2px 6px;font-size:.9rem;color:var(--sub)}
+    input,select,textarea{width:100%;padding:12px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:var(--card);color:var(--text);outline:none}
+    textarea{min-height:64px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    button{padding:10px 14px;border:none;border-radius:12px;color:#0b0b0b;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+    .primary{background:var(--accent)}
+    .neutral{background:#a3a3a3}
+    .danger{background:var(--danger);color:#fff}
+    .success{background:var(--accent-2)}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .toolbar input[type="search"]{max-width:260px}
+    .pill{padding:8px 12px;border-radius:999px;background:var(--muted);color:var(--text);font-size:.9rem}
+    table{width:100%;border-collapse:separate;border-spacing:0 10px}
+    thead th{color:var(--sub);font-weight:600;text-align:left;font-size:.9rem}
+    tbody tr{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.08)}
+    tbody td{padding:10px;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06)}
+    tbody tr td:first-child{border-left:1px solid rgba(255,255,255,0.06);border-top-left-radius:12px;border-bottom-left-radius:12px}
+    tbody tr td:last-child{border-right:1px solid rgba(255,255,255,0.06);border-top-right-radius:12px;border-bottom-right-radius:12px}
+    .right{text-align:right}
+    .muted{color:var(--sub)}
+    .chip{display:inline-block;padding:4px 8px;border-radius:999px;background:#1e293b;color:#cbd5e1;font-size:.75rem}
+    .footer{position:fixed;inset:auto 0 0 0;background:rgba(2,6,23,0.75);backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.08)}
+    .footer .inner{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🪔</div>
+        <div>
+          <h1>Shivaji Soldiers Youth Association</h1>
+        
+        </div>
+      </div>
+      <div class="pill" id="today"></div>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="formTitle">
+        <h2 id="formTitle" style="margin:6px 2px 2px">Add / Edit Entry</h2>
+        <form id="entryForm">
+          <label for="name">Donor Name *</label>
+          <input id="name" name="name" type="text" required placeholder="e.g., Ramesh Kumar" />
+          <div class="row">
+            <div>
+              <label for="amount">Amount (₹) *</label>
+              <input id="amount" name="amount" type="number" min="0" step="1" required placeholder="e.g., 501" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="e.g., 98765 43210" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="mode">Mode</label>
+              <select id="mode" name="mode">
+                <option>Cash</option>
+                <option>UPI</option>
+                <option>Bank Transfer</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" />
+            </div>
+          </div>
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" placeholder="e.g., For decoration, address, etc."></textarea>
+          <div class="actions">
+            <button type="submit" class="primary" id="saveBtn">Add Entry</button>
+            <button type="button" class="neutral" id="resetBtn">Clear</button>
+            <button type="type" class="success" id="downloadPdf">Download PDF</button>
+            <button type="button" class="danger" id="clearAllBtn" title="Delete all entries">Clear All</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="listTitle">
+        <h2 id="listTitle" style="margin:6px 2px 10px">Entries</h2>
+        <div class="toolbar" style="margin-bottom:10px">
+          <input id="q" type="search" placeholder="Search name / phone / notes" />
+          <select id="sortBy">
+            <option value="new">Newest first</option>
+            <option value="amtDesc">Amount: High → Low</option>
+            <option value="amtAsc">Amount: Low → High</option>
+            <option value="name">Name A → Z</option>
+          </select>
+        </div>
+        <div style="overflow:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Phone</th>
+                <th>Mode</th>
+                <th>Date</th>
+                <th>Notes</th>
+                <th class="right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="inner">
+      <div>Total Donors: <strong id="count">0</strong> • Total Amount: <strong id="total">₹0</strong></div>
+      <div class="muted" id="autosave">Saved ✓</div>
+    </div>
+  </footer>
+
+  <script>
+    const KEY='ganeshChandaEntries.v1';
+    const $=(s,c=document)=>c.querySelector(s);
+    const todayEl=$('#today');
+    const tbody=$('#tbody');
+    const countEl=$('#count');
+    const totalEl=$('#total');
+    const autosaveEl=$('#autosave');
+    const form=$('#entryForm');
+    const saveBtn=$('#saveBtn');
+    const resetBtn=$('#resetBtn');
+    const clearAllBtn=$('#clearAllBtn');
+    const q=$('#q');
+    const sortBy=$('#sortBy');
+    const downloadBtn=$('#downloadPdf');
+    let entries=load();
+    let editingId=null;
+    function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+    function save(){localStorage.setItem(KEY,JSON.stringify(entries));autosaveTick()}
+    function autosaveTick(){autosaveEl.textContent='Saved ✓';autosaveEl.style.color='#22c55e';setTimeout(()=>{autosaveEl.textContent='Saved ✓';autosaveEl.style.color='#9ca3af'},1000)}
+    function formatMoney(n){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(n)}
+    function formatDate(iso){if(!iso)return'';const d=new Date(iso);return d.toLocaleDateString('en-IN',{year:'numeric',month:'short',day:'2-digit'})}
+    function render(){const term=q.value.trim().toLowerCase();let list=entries.filter(e=>!term||((e.name||'').toLowerCase().includes(term)||(e.phone||'').toLowerCase().includes(term)||(e.notes||'').toLowerCase().includes(term)||(e.mode||'').toLowerCase().includes(term)));switch(sortBy.value){case'amtDesc':list.sort((a,b)=>(b.amount||0)-(a.amount||0));break;case'amtAsc':list.sort((a,b)=>(a.amount||0)-(b.amount||0));break;case'name':list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));break;default:list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))}tbody.innerHTML='';list.forEach((e,idx)=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="muted">${idx+1}</td><td>${escapeHtml(e.name)}</td><td><strong>₹${formatMoney(e.amount||0)}</strong></td><td class="muted">${escapeHtml(e.phone||'')}</td><td><span class="chip">${escapeHtml(e.mode||'')}</span></td><td class="muted">${formatDate(e.date||e.createdAt)}</td><td class="muted">${escapeHtml(e.notes||'')}</td><td class="right"><button class="primary" data-action="edit" data-id="${e.id}">Edit</button><button class="danger" data-action="del" data-id="${e.id}">Delete</button></td>`;tbody.appendChild(tr)});const total=list.reduce((s,e)=>s+(Number(e.amount)||0),0);countEl.textContent=list.length;totalEl.textContent='₹'+formatMoney(total)}
+    function escapeHtml(str){return(str||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#039;'}[c]))}
+    todayEl.textContent=new Date().toLocaleString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+    form.addEventListener('submit',ev=>{ev.preventDefault();const data=Object.fromEntries(new FormData(form).entries());const amount=Number(data.amount);if(!data.name||!Number.isFinite(amount)){alert('Please enter a valid Name and Amount.');return}if(editingId){const idx=entries.findIndex(x=>x.id===editingId);if(idx>-1){entries[idx]={...entries[idx],...data,amount,date:data.date||entries[idx].date}}editingId=null;saveBtn.textContent='Add Entry'}else{entries.push({id:crypto.randomUUID(),name:data.name.trim(),amount,phone:(data.phone||'').trim(),mode:data.mode,notes:(data.notes||'').trim(),date:data.date||new Date().toISOString(),createdAt:Date.now()})}save();form.reset();$('#name').focus();render()});
+    resetBtn.addEventListener('click',()=>{form.reset();editingId=null;saveBtn.textContent='Add Entry'});
+    clearAllBtn.addEventListener('click',()=>{if(!entries.length){alert('Nothing to clear.');return}if(confirm('This will permanently delete ALL entries saved in this browser. Continue?')){entries=[];save();render()}});
+    q.addEventListener('input',render);
+    sortBy.addEventListener('change',render);
+    tbody.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;const id=btn.getAttribute('data-id');const action=btn.getAttribute('data-action');const idx=entries.findIndex(x=>x.id===id);if(idx<0)return;if(action==='del'){if(confirm('Delete this entry?')){entries.splice(idx,1);save();render()}}else if(action==='edit'){const item=entries[idx];$('#name').value=item.name||'';$('#amount').value=item.amount||'';$('#phone').value=item.phone||'';$('#mode').value=item.mode||'Cash';$('#date').value=item.date?new Date(item.date).toISOString().slice(0,10):'';$('#notes').value=item.notes||'';editingId=id;saveBtn.textContent='Update Entry';window.scrollTo({top:0,behavior:'smooth'});$('#name').focus()}});
+    downloadBtn.addEventListener('click',async()=>{const prev=downloadBtn.textContent;downloadBtn.textContent='Preparing PDF…';downloadBtn.disabled=true;try{const blob=buildPdfBlob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Ganesh_Chanda_Book.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}finally{downloadBtn.textContent=prev;downloadBtn.disabled=false}});
+    function pdfTxtEscape(s){return(String(s||'').replace(/[\n\r]/g,' ').replace(/[()\\]/g,m=>({"(":"\\(",")":"\\)","\\":"\\\\"}[m]))).replace(/[^\x20-\x7E]/g,'?')}
+    function pad(n,w){n=String(n);return n.length>=w?n:'0'.repeat(w-n.length)+n}
+    function buildPdfBlob(){const now=new Date();const title='Lord Ganesh Chanda Book';const head=dateHeader();const lines=[];lines.push(title);lines.push(head);lines.push('');lines.push('S.No  Name                          Amount  Phone        Mode   Date       Notes');lines.push('----  ----------------------------- ------  -----------  -----  ---------- -----');const sorted=[...entries].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));let i=1;sorted.forEach(e=>{const nm=(e.name||'').slice(0,29);const amt=String(Number(e.amount)||0);const ph=(e.phone||'').slice(0,11);const md=(e.mode||'').slice(0,5);const dt=formatDate(e.date||e.createdAt);const nt=(e.notes||'').replace(/\s+/g,' ').slice(0,24);lines.push((pad(i++,2)+'   '+nm.padEnd(29,' ')+' '+amt.padStart(6,' ')+'  '+ph.padEnd(11,' ')+'  '+md.padEnd(5,' ')+'  '+dt.padEnd(10,' ')+' '+nt))});const total=sorted.reduce((s,e)=>s+(Number(e.amount)||0),0);lines.push('');lines.push('Total Donors: '+sorted.length+'    Total Amount: Rs '+formatMoney(total));const pageW=595,pageH=842,marginL=40,marginT=40,leading=16,startY=pageH-marginT-20;let y=startY;let content='BT /F1 12 Tf 16 TL 40 '+y+' Td ('+pdfTxtEscape(lines[0])+') Tj T*';for(let k=1;k<lines.length;k++){content+='('+pdfTxtEscape(lines[k])+') Tj T*'}content+=' ET';const objects=[];const o=(i)=>`${i} 0 obj\n`;objects[1]=o(1)+`<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`;objects[2]=o(2)+`<< /Type /Pages /Count 1 /Kids [3 0 R] >>\nendobj\n`;const stream=content;objects[4]=o(4)+`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`;objects[5]=o(5)+`<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>\nendobj\n`;objects[3]=o(3)+`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n`;let pdf='%PDF-1.4\n';const xref=[];let offset=pdf.length;for(let id=1;id<=5;id++){xref[id]=offset;pdf+=objects[id];offset=pdf.length}const xrefStart=offset;pdf+='xref\n0 6\n0000000000 65535 f \n';for(let id=1;id<=5;id++){pdf+=pad(xref[id],10)+' 00000 n \n'}pdf+=`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;return new Blob([pdf],{type:'application/pdf'})}
+    function dateHeader(){const d=new Date();return d.toLocaleString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+    function dedupe(list){const seen=new Set();const out=[];for(const e of list){const key=(e.name||'')+'|'+(e.phone||'')+'|'+(e.amount||'')+'|'+(new Date(e.date||e.createdAt).toISOString().slice(0,10));if(!seen.has(key)){seen.add(key);out.push(e)}}return out}
+    render();
+  </script>
+</body>
+</html>
